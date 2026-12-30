@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta
+      name="description"
+      content="AlgoVista - An interactive Data Structures and Algorithms visualizer built with JavaScript."
+    />
+
+    <title>AlgoVista | DSA Visualizer</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body>
+    <div class="app-container">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-icon">A</div>
+          <span>AlgoVista</span>
+        </div>
+
+        <div class="sidebar-label">WORKSPACE</div>
+
+        <nav class="sidebar-nav">
+          <a href="#dashboard" class="nav-link active">
+            <span>▦</span> Dashboard
+          </a>
+
+          <a href="#sorting-visualizer" class="nav-link">
+            <span>⇅</span> Sorting
+          </a>
+
+          <a href="#search-visualizer" class="nav-link">
+            <span>⌕</span> Searching
+          </a>
+          <a href="#data-structures" class="nav-link">
+            <span>◈</span> Data Structures
+          </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="sidebar-label">ABOUT</div>
+          <a href="#about" class="nav-link"> <span>ⓘ</span> About AlgoVista </a>
+        </div>
+
+        <div class="sidebar-footer">
+          <div class="footer-avatar">AV</div>
+          <div>
+            <strong>AlgoVista</strong>
+            <small>DSA Learning Platform</small>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <header class="topbar">
+          <div>
+            <p class="breadcrumb">Workspace / Dashboard</p>
+            <h2>Welcome to AlgoVista</h2>
+          </div>
+
+          <div class="topbar-right">
+            <span class="status-indicator"></span>
+            <span>Interactive Learning</span>
+          </div>
+        </header>
+
+        <!-- Dashboard -->
+        <section id="dashboard" class="dashboard-section">
+          <div class="hero-section">
+            <div class="hero-content">
+              <span class="eyebrow">LEARN • VISUALIZE • MASTER</span>
+
+              <h1>
+                Understand Algorithms.
+                <span>See How They Work.</span>
+              </h1>
+
+              <p>
+                Explore Data Structures and Algorithms through interactive
+                visualizations and hands-on practice.
+              </p>
+
+              <a href="#sorting" class="primary-btn"> Explore Algorithms → </a>
+            </div>
+
+            <div class="hero-decoration">
+              <div class="visual-node node-one">01</div>
+              <div class="visual-node node-two">10</div>
+              <div class="visual-node node-three">11</div>
+              <div class="visual-line"></div>
+            </div>
+          </div>
+
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">YOUR LEARNING SPACE</span>
+              <h2>Explore Modules</h2>
+            </div>
+            <p>Choose a topic to start exploring.</p>
+          </div>
+
+          <div class="module-grid">
+            <article class="module-card" id="sorting-card">
+              <div class="module-icon purple">⇅</div>
+              <span class="module-tag">ALGORITHMS</span>
+              <h3>Sorting Visualizer</h3>
+              <p>
+                Visualize how different sorting algorithms organize elements
+                step by step.
+              </p>
+              <a href="#sorting-visualizer">Explore Sorting →</a>
+            </article>
+
+            <article class="module-card" id="searching-card">
+              <div class="module-icon blue">⌕</div>
+              <span class="module-tag">ALGORITHMS</span>
+              <h3>Searching Visualizer</h3>
+              <p>
+                Understand how searching algorithms find elements in a
+                collection.
+              </p>
+              <a href="#search-visualizer">Explore Searching →</a>
+            </article>
+
+            <article class="module-card">
+              <div class="module-icon green">◈</div>
+              <span class="module-tag">DATA STRUCTURES</span>
+              <h3>Stack & Queue</h3>
+              <p>Experiment with push, pop, enqueue and dequeue operations.</p>
+              <a href="#data-structures">Explore Structures →</a>
+            </article>
+
+            <article class="module-card">
+              <div class="module-icon orange">⌘</div>
+              <span class="module-tag">DATA STRUCTURES</span>
+              <h3>Linked List</h3>
+              <p>
+                Explore nodes, connections and linked list operations
+                interactively.
+              </p>
+              <a href="#data-structures">Explore Linked List →</a>
+            </article>
+          </div>
+
+          <!-- SORTING VISUALIZER -->
+          <section id="sorting-visualizer" class="visualizer-section">
+            <div class="section-heading">
+              <div>
+                <span class="eyebrow">INTERACTIVE ALGORITHM LAB</span>
+                <h2>Sorting Visualizer</h2>
+              </div>
+              <p>Watch algorithms organize data step by step.</p>
+            </div>
+
+            <div class="visualizer-panel">
+              <div class="visualizer-toolbar">
+                <div class="control-group">
+                  <label for="sorting-algorithm">Algorithm</label>
+                  <select id="sorting-algorithm">
+                    <option value="bubble">Bubble Sort</option>
+                    <option value="selection">Selection Sort</option>
+                    <option value="insertion">Insertion Sort</option>
+                    <option value="merge">Merge Sort</option>
+                    <option value="quick">Quick Sort</option>
+                  </select>
+                </div>
+
+                <div class="control-group">
+                  <label for="array-size">Array Size</label>
+                  <input
+                    type="range"
+                    id="array-size"
+                    min="5"
+                    max="40"
+                    value="20"
+                  />
+                  <span id="array-size-value">20</span>
+                </div>
+
+                <button id="generate-array" class="secondary-btn">
+                  Generate New Array
+                </button>
+              </div>
+
+              <div class="array-visualization" id="array-visualization">
+                <p class="empty-state">Generating visualization...</p>
+              </div>
+
+              <div class="visualizer-controls">
+                <button id="start-sort" class="primary-btn">
+                  ▶ Start Sorting
+                </button>
+
+                <button id="pause-sort" class="secondary-btn" disabled>
+                  Ⅱ Pause
+                </button>
+
+                <button id="next-step" class="secondary-btn">Next Step</button>
+
+                <button id="reset-sort" class="secondary-btn">↻ Reset</button>
+
+                <div class="control-group speed-control">
+                  <label for="sorting-speed">Speed</label>
+                  <input
+                    type="range"
+                    id="sorting-speed"
+                    min="1"
+                    max="10"
+                    value="5"
+                  />
+                </div>
+              </div>
+
+              <div class="sorting-stats">
+                <div class="stat-card">
+                  <span>Comparisons</span>
+                  <strong id="comparison-count">0</strong>
+                </div>
+
+                <div class="stat-card">
+                  <span>Swaps</span>
+                  <strong id="swap-count">0</strong>
+                </div>
+
+                <div class="stat-card">
+                  <span>Array Elements</span>
+                  <strong id="element-count">20</strong>
+                </div>
+              </div>
+
+              <div class="visualizer-legend">
+                <span><i class="legend-bar default"></i> Unsorted</span>
+                <span><i class="legend-bar comparing"></i> Comparing</span>
+                <span><i class="legend-bar swapping"></i> Swapping</span>
+                <span><i class="legend-bar sorted"></i> Sorted</span>
+              </div>
+            </div>
+
+            <div class="complexity-panel">
+              <h3>Algorithm Complexity</h3>
+
+              <div class="complexity-grid">
+                <div>
+                  <span>Time Complexity</span>
+                  <strong id="time-complexity">O(n²)</strong>
+                </div>
+
+                <div>
+                  <span>Space Complexity</span>
+                  <strong id="space-complexity">O(1)</strong>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- SEARCHING VISUALIZER -->
+          <section id="search-visualizer" class="visualizer-section">
+            <div class="section-heading">
+              <div>
+                <span class="eyebrow">INTERACTIVE ALGORITHM LAB</span>
+                <h2>Searching Visualizer</h2>
+              </div>
+              <p>Discover how algorithms locate elements efficiently.</p>
+            </div>
+
+            <div class="visualizer-panel">
+              <div class="visualizer-toolbar">
+                <div class="control-group">
+                  <label for="search-algorithm">Algorithm</label>
+                  <select id="search-algorithm">
+                    <option value="linear">Linear Search</option>
+                    <option value="binary">Binary Search</option>
+                    <option value="rotated">Rotated Binary Search</option>
+                  </select>
+                </div>
+
+                <div class="control-group">
+                  <label for="search-target">Target Value</label>
+                  <input
+                    type="number"
+                    id="search-target"
+                    value="50"
+                    min="1"
+                    max="100"
+                  />
+                </div>
+
+                <div class="control-group">
+                  <label for="search-array-size">Array Size</label>
+                  <input
+                    type="range"
+                    id="search-array-size"
+                    min="5"
+                    max="30"
+                    value="15"
+                  />
+                  <span id="search-array-size-value">15</span>
+                </div>
+
+                <button id="generate-search-array" class="secondary-btn">
+                  Generate Array
+                </button>
+              </div>
+
+              <div class="array-visualization" id="search-visualization">
+                <p class="empty-state">Preparing search visualization...</p>
+              </div>
+
+              <div class="visualizer-controls">
+                <button id="start-search" class="primary-btn">
+                  ▶ Start Search
+                </button>
+
+                <button id="pause-search" class="secondary-btn" disabled>
+                  Ⅱ Pause
+                </button>
+
+                <button id="next-search-step" class="secondary-btn">
+                  Next Step
+                </button>
+
+                <button id="reset-search" class="secondary-btn">↻ Reset</button>
+
+                <div class="control-group speed-control">
+                  <label for="search-speed">Speed</label>
+                  <input
+                    type="range"
+                    id="search-speed"
+                    min="1"
+                    max="10"
+                    value="5"
+                  />
+                </div>
+              </div>
+
+              <div class="sorting-stats">
+                <div class="stat-card">
+                  <span>Comparisons</span>
+                  <strong id="search-comparisons">0</strong>
+                </div>
+
+                <div class="stat-card">
+                  <span>Target Index</span>
+                  <strong id="search-result">-</strong>
+                </div>
+
+                <div class="stat-card">
+                  <span>Array Elements</span>
+                  <strong id="search-element-count">15</strong>
+                </div>
+              </div>
+
+              <div class="visualizer-legend">
+                <span><i class="legend-bar default"></i> Unchecked</span>
+                <span><i class="legend-bar comparing"></i> Checking</span>
+                <span><i class="legend-bar sorted"></i> Found</span>
+              </div>
+            </div>
+
+            <div class="complexity-panel">
+              <h3>Algorithm Complexity</h3>
+
+              <div class="complexity-grid">
+                <div>
+                  <span>Time Complexity</span>
+                  <strong id="search-time-complexity">O(n)</strong>
+                </div>
+
+                <div>
+                  <span>Space Complexity</span>
+                  <strong id="search-space-complexity">O(1)</strong>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- DATA STRUCTURES VISUALIZER -->
+          <section id="data-structures" class="visualizer-section">
+            <div class="section-heading">
+              <div>
+                <span class="eyebrow">INTERACTIVE DATA STRUCTURES LAB</span>
+                <h2>Data Structures Visualizer</h2>
+              </div>
+              <p>Explore how data is stored, connected and managed.</p>
+            </div>
+
+            <div class="visualizer-panel">
+              <!-- Structure Selector -->
+              <div class="visualizer-toolbar">
+                <div class="control-group">
+                  <label for="structure-selector">Select Data Structure</label>
+                  <select id="structure-selector">
+                    <option value="stack">Stack</option>
+                    <option value="queue">Queue</option>
+                    <option value="linked-list">Linked List</option>
+                    <option value="bst">Binary Search Tree</option>
+                    <option value="graph">Graph</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- STACK -->
+              <div class="structure-workspace" id="stack-workspace">
+                <div class="structure-heading">
+                  <h3>Stack</h3>
+                  <span>Last In, First Out (LIFO)</span>
+                </div>
+
+                <div class="structure-toolbar">
+                  <input
+                    type="number"
+                    id="stack-value"
+                    placeholder="Enter value"
+                  />
+                  <button class="primary-btn" id="stack-push">Push</button>
+                  <button class="secondary-btn" id="stack-pop">Pop</button>
+                  <button class="secondary-btn" id="stack-peek">Peek</button>
+                  <button class="secondary-btn" id="stack-clear">Clear</button>
+                </div>
+
+                <div
+                  class="structure-visualization stack-visualization"
+                  id="stack-visualization"
+                >
+                  <p class="empty-state">
+                    Stack is empty. Push a value to begin.
+                  </p>
+                </div>
+
+                <div class="structure-info">
+                  <span>Size: <strong id="stack-size">0</strong></span>
+                  <span>Top: <strong id="stack-top">-</strong></span>
+                  <span id="stack-message">Ready</span>
+                </div>
+              </div>
+
+              <!-- QUEUE -->
+              <div class="structure-workspace" id="queue-workspace" hidden>
+                <div class="structure-heading">
+                  <h3>Queue</h3>
+                  <span>First In, First Out (FIFO)</span>
+                </div>
+
+                <div class="structure-toolbar">
+                  <input
+                    type="number"
+                    id="queue-value"
+                    placeholder="Enter value"
+                  />
+                  <button class="primary-btn" id="queue-enqueue">
+                    Enqueue
+                  </button>
+                  <button class="secondary-btn" id="queue-dequeue">
+                    Dequeue
+                  </button>
+                  <button class="secondary-btn" id="queue-front">Front</button>
+                  <button class="secondary-btn" id="queue-rear">Rear</button>
+                  <button class="secondary-btn" id="queue-clear">Clear</button>
+                </div>
+
+                <div
+                  class="structure-visualization queue-visualization"
+                  id="queue-visualization"
+                >
+                  <p class="empty-state">
+                    Queue is empty. Enqueue a value to begin.
+                  </p>
+                </div>
+
+                <div class="structure-info">
+                  <span>Size: <strong id="queue-size">0</strong></span>
+                  <span>Front: <strong id="queue-front-value">-</strong></span>
+                  <span>Rear: <strong id="queue-rear-value">-</strong></span>
+                  <span id="queue-message">Ready</span>
+                </div>
+              </div>
+
+              <!-- LINKED LIST -->
+              <div
+                class="structure-workspace"
+                id="linked-list-workspace"
+                hidden
+              >
+                <div class="structure-heading">
+                  <h3>Singly Linked List</h3>
+                  <span>Nodes connected through pointers</span>
+                </div>
+
+                <div class="structure-toolbar">
+                  <input
+                    type="number"
+                    id="list-value"
+                    placeholder="Enter value"
+                  />
+                  <input
+                    type="number"
+                    id="list-index"
+                    placeholder="Index"
+                    min="0"
+                  />
+                  <button class="primary-btn" id="list-prepend">Prepend</button>
+                  <button class="primary-btn" id="list-append">Append</button>
+                  <button class="secondary-btn" id="list-insert">
+                    Insert At
+                  </button>
+                  <button class="secondary-btn" id="list-remove-first">
+                    Remove First
+                  </button>
+                  <button class="secondary-btn" id="list-remove-last">
+                    Remove Last
+                  </button>
+                  <button class="secondary-btn" id="list-remove-at">
+                    Remove At
+                  </button>
+                  <button class="secondary-btn" id="list-search">Search</button>
+                  <button class="secondary-btn" id="list-clear">Clear</button>
+                </div>
+
+                <div
+                  class="structure-visualization linked-list-visualization"
+                  id="list-visualization"
+                >
+                  <p class="empty-state">
+                    Linked List is empty. Add a node to begin.
+                  </p>
+                </div>
+
+                <div class="structure-info">
+                  <span>Size: <strong id="list-size">0</strong></span>
+                  <span id="list-message">Ready</span>
+                </div>
+              </div>
+
+              <!-- BINARY SEARCH TREE -->
+              <div class="structure-workspace" id="bst-workspace" hidden>
+                <div class="structure-heading">
+                  <h3>Binary Search Tree</h3>
+                  <span>Left child is smaller, right child is greater</span>
+                </div>
+
+                <div class="structure-toolbar">
+                  <input
+                    type="number"
+                    id="bst-value"
+                    placeholder="Enter value"
+                  />
+                  <button class="primary-btn" id="bst-insert">Insert</button>
+                  <button class="secondary-btn" id="bst-search">Search</button>
+                  <button class="secondary-btn" id="bst-delete">Delete</button>
+                  <button class="secondary-btn" id="bst-min">Find Min</button>
+                  <button class="secondary-btn" id="bst-max">Find Max</button>
+                  <button class="secondary-btn" id="bst-clear">Clear</button>
+                </div>
+
+                <div
+                  class="structure-visualization bst-visualization"
+                  id="bst-visualization"
+                >
+                  <p class="empty-state">
+                    Tree is empty. Insert a value to begin.
+                  </p>
+                </div>
+
+                <div class="traversal-controls">
+                  <button class="secondary-btn" id="bst-inorder">
+                    Inorder
+                  </button>
+                  <button class="secondary-btn" id="bst-preorder">
+                    Preorder
+                  </button>
+                  <button class="secondary-btn" id="bst-postorder">
+                    Postorder
+                  </button>
+                </div>
+
+                <div class="structure-info">
+                  <span>Nodes: <strong id="bst-size">0</strong></span>
+                  <span id="bst-message">Ready</span>
+                </div>
+
+                <div class="traversal-result" id="bst-traversal-result">
+                  Traversal result will appear here.
+                </div>
+              </div>
+
+              <!-- GRAPH -->
+              <div class="structure-workspace" id="graph-workspace" hidden>
+                <div class="structure-heading">
+                  <h3>Undirected Graph</h3>
+                  <span>Vertices connected through edges</span>
+                </div>
+
+                <div class="structure-toolbar">
+                  <input
+                    type="text"
+                    id="graph-vertex"
+                    placeholder="Vertex name (A, B...)"
+                  />
+                  <button class="primary-btn" id="graph-add-vertex">
+                    Add Vertex
+                  </button>
+
+                  <input
+                    type="text"
+                    id="graph-edge-from"
+                    placeholder="From vertex"
+                  />
+                  <input
+                    type="text"
+                    id="graph-edge-to"
+                    placeholder="To vertex"
+                  />
+                  <button class="primary-btn" id="graph-add-edge">
+                    Add Edge
+                  </button>
+                  <button class="secondary-btn" id="graph-remove-edge">
+                    Remove Edge
+                  </button>
+                  <button class="secondary-btn" id="graph-remove-vertex">
+                    Remove Vertex
+                  </button>
+                  <button class="secondary-btn" id="graph-clear">Clear</button>
+                </div>
+
+                <div
+                  class="structure-visualization graph-visualization"
+                  id="graph-visualization"
+                >
+                  <p class="empty-state">
+                    Graph is empty. Add a vertex to begin.
+                  </p>
+                </div>
+
+                <div class="traversal-controls">
+                  <input
+                    type="text"
+                    id="graph-start-vertex"
+                    placeholder="Starting vertex"
+                  />
+                  <button class="secondary-btn" id="graph-bfs">
+                    Breadth First Search
+                  </button>
+                  <button class="secondary-btn" id="graph-dfs">
+                    Depth First Search
+                  </button>
+                </div>
+
+                <div class="structure-info">
+                  <span>Vertices: <strong id="graph-size">0</strong></span>
+                  <span id="graph-message">Ready</span>
+                </div>
+
+                <div class="traversal-result" id="graph-traversal-result">
+                  Traversal result will appear here.
+                </div>
+              </div>
+            </div>
+          </section>
+          <section class="about-section" id="about">
+            <span class="eyebrow">THE PURPOSE</span>
+            <h2>Make Complex Concepts Simple.</h2>
+            <p>
+              AlgoVista is an interactive learning platform designed to make
+              Data Structures and Algorithms easier to understand through visual
+              learning, practical experimentation and algorithm analysis.
+            </p>
+          </section>
+        </section>
+
+        <footer class="main-footer">
+          <p>© 2026 AlgoVista. Built with JavaScript & curiosity.</p>
+          <span>Learn. Build. Improve.</span>
+        </footer>
+      </main>
+    </div>
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>
